@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <meta name="description" content="View and manage your shopping cart on Codence Multi Mart.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo area -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link nav-link-active cart-nav-link">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                            <span class="cart-badge" style="display:none;"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="auth-nav-item"><a href="login.html" class="nav-link auth-nav-link"><i class="fa-solid fa-user"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <main class="cart-page-main">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb cart-breadcrumb">
+            <a href="index.html" class="breadcrumb-link">Home</a>
+            <span class="breadcrumb-separator"> › </span>
+            <a href="products.html" class="breadcrumb-link">Products</a>
+            <span class="breadcrumb-separator"> › </span>
+            <span class="breadcrumb-current">Shopping Cart</span>
+        </nav>
+
+        <h1 class="cart-page-title">Shopping Cart</h1>
+
+        <div id="cart-page-wrapper">
+
+            <!-- EMPTY CART MESSAGE -->
+            <div id="cart-empty-msg" class="cart-empty-msg" style="display:none;">
+                <i class="fa-solid fa-cart-shopping cart-empty-icon"></i>
+                <h2>Your cart is empty</h2>
+                <p>Browse our products and add items to your cart.</p>
+                <a href="products.html" class="cart-checkout-btn" style="text-decoration:none; display:inline-block; margin-top:16px;">Shop Now</a>
+            </div>
+
+            <!-- CART CONTENT -->
+            <div id="cart-summary-section" class="cart-summary-section" style="display:none;">
+
+                <!-- LEFT: Cart Items -->
+                <div class="cart-list-col">
+
+                    <!-- Table Header -->
+                    <div class="cart-table-header">
+                        <span class="col-product">Product</span>
+                        <span class="col-price">Price</span>
+                        <span class="col-qty">Quantity</span>
+                        <span class="col-subtotal">Subtotal</span>
+                    </div>
+
+                    <!-- Cart Items (Populated by JS) -->
+                    <div id="cart-items-container"></div>
+
+                    <!-- Clear Cart -->
+                    <div class="cart-footer-actions">
+                        <button class="clear-cart-btn" onclick="clearCart()">
+                            <i class="fa-solid fa-trash-can"></i> Clear Cart
+                        </button>
+                        <a href="products.html" class="continue-shopping-link">
+                            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Order Summary -->
+                <aside class="cart-order-summary">
+                    <h2 class="summary-title">Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="summary-subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="summary-shipping">₹100</span>
+                    </div>
+                    <div class="summary-row discount-row">
+                        <span>Discount:</span>
+                        <span id="summary-discount" style="color:#e74c3c;">₹0</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row summary-total-row">
+                        <span>Total:</span>
+                        <span id="summary-total" class="summary-total-amount">₹0</span>
+                    </div>
+                    <button class="cart-checkout-btn" onclick="window.location.href='checkout.html'">
+                        Proceed to Checkout <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <a href="products.html" class="cart-continue-btn">Continue Shopping</a>
+                </aside>
+
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <section id="cart-related-section" class="detail-related-section" style="display:none;">
+            <h2 class="cart-page-title" style="font-size:1.3rem; margin-bottom:20px;">Related Products</h2>
+            <div id="cart-related-grid" class="related-products-grid"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

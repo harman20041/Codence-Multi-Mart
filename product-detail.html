@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <meta name="description" content="View product details on Codence Multi Mart.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link nav-link-active">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item"><a href="cart.html" class="nav-link cart-nav-link"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-badge" style="display:none;"></span></a></li>
+                    <li class="nav-item" id="auth-nav-item"><a href="login.html" class="nav-link auth-nav-link"><i class="fa-solid fa-user"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <main class="detail-page-main">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb detail-breadcrumb-wrap" id="detail-breadcrumb" aria-label="breadcrumb"></nav>
+
+        <div class="product-detail-wrapper">
+            <!-- LEFT: Image Gallery with Magnifier -->
+            <div class="product-gallery-section">
+                <div class="thumbnail-strip" id="detail-thumbnails">
+                    <!-- JS Populated -->
+                </div>
+                <div class="main-image-viewport">
+                    <div class="mag-zoom-container" id="zoom-container">
+                        <img id="detail-main-image" src="" alt="Main Product Image" class="main-view-img">
+                        <div class="zoom-lens" id="zoom-lens"></div>
+                    </div>
+                </div>
+                <div class="zoom-result" id="zoom-result"></div>
+            </div>
+
+            <!-- RIGHT: Product Info & Sticky Panel -->
+            <div class="product-info-section">
+                <div class="info-header">
+                    <h1 id="detail-name" class="detail-product-name"></h1>
+                    <div class="rating-row">
+                        <div id="detail-stars" class="detail-stars"></div>
+                        <span class="reviews-count">(<span id="panel-review-count-header">0</span> reviews)</span>
+                    </div>
+                    <p id="detail-brand" class="detail-brand-label"></p>
+                </div>
+
+                <div class="price-block">
+                    <p id="detail-price-main" class="main-price"></p>
+                    <p id="detail-original-price" class="strike-price"></p>
+                    <span id="detail-discount-tag" class="discount-pill"></span>
+                </div>
+
+                <div class="action-card-sticky">
+                    <div class="qty-selector">
+                        <span>Quantity:</span>
+                        <div class="qty-controls">
+                            <button onclick="changeDetailQty(-1)">−</button>
+                            <span id="detail-qty" class="qty-val">1</span>
+                            <button onclick="changeDetailQty(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="add-cart-btn-premium" onclick="addToCart(getCurrentProductId())">
+                            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                        </button>
+                        <button class="buy-now-btn-premium">Buy Now</button>
+                    </div>
+                    <div class="trust-badges">
+                        <span><i class="fa-solid fa-shield-halved"></i> 1 Year Warranty</span>
+                        <span><i class="fa-solid fa-truck-fast"></i> Fast Delivery</span>
+                    </div>
+                </div>
+
+                <div class="quick-highlights-list">
+                    <h3>Quick Highlights</h3>
+                    <ul id="detail-highlights-quick" class="detail-spec-list-mini"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Full Width Tabs Section (Description, Specs, Reviews) -->
+        <section class="detail-tabs-section">
+            <div class="tabs-nav-container">
+                <button class="tab-btn active" onclick="openTab(event, 'tab-description')">Description</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-specs')">Specifications</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-reviews')">Customer Reviews</button>
+            </div>
+
+            <div class="tabs-content-container">
+                <div id="tab-description" class="tab-pane active">
+                    <div class="tab-inner-content">
+                        <p id="detail-description"></p>
+                    </div>
+                    <!-- Large Feature Highlights (Moved here for better flow) -->
+                    <div id="detail-features-highlights" class="feature-highlights-area"></div>
+                </div>
+
+                <div id="tab-specs" class="tab-pane">
+                    <div class="tab-inner-content">
+                        <div class="specs-grid-container">
+                            <div class="specs-col">
+                                <h3>Key Highlights</h3>
+                                <ul id="detail-highlights" class="detail-spec-list"></ul>
+                            </div>
+                            <div class="specs-col">
+                                <h3>Technical Features</h3>
+                                <ul id="detail-features" class="detail-feature-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-reviews" class="tab-pane">
+                    <div class="tab-inner-content">
+                        <div class="reviews-layout-grid">
+                            <div class="reviews-summary-side">
+                                <div id="detail-avg-rating" class="detail-avg-box"></div>
+                                <div id="detail-rating-breakdown" class="rating-bars-box"></div>
+                            </div>
+                            <div class="reviews-list-side">
+                                <div id="detail-reviews-list" class="reviews-list-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Products (Slider) -->
+        <section id="detail-related-section" class="detail-related-section">
+            <div class="section-header-slider">
+                <h2 class="detail-section-heading">You might also like</h2>
+                <div class="slider-controls">
+                    <button class="slider-arrow prev" onclick="scrollRelated(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="slider-arrow next" onclick="scrollRelated(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="related-slider-wrapper">
+                <div id="detail-related-grid" class="related-slider-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Sticky Bar -->
+    <div class="mobile-action-bar">
+        <div class="mobile-price-info">
+            <span id="mobile-price-val"></span>
+        </div>
+        <div class="mobile-btns">
+            <button class="mobile-add-cart" onclick="addToCart(getCurrentProductId())">Add to Cart</button>
+            <button class="mobile-buy-now">Buy Now</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function getCurrentProductId() {
+            return parseInt(new URLSearchParams(window.location.search).get('id'));
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const reviewCards = document.querySelectorAll('.review-card');
+            const panelCount = document.getElementById('panel-review-count');
+            if (panelCount) panelCount.textContent = reviewCards.length;
+        });
+    </script>
+</body>
+</html>

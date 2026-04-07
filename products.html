@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <meta name="description" content="Browse all products on Codence Multi Mart. Filter by price, rating, and brand.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo area -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input" id="product-search">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link nav-link-active">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item"><a href="cart.html" class="nav-link cart-nav-link"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-badge" style="display:none;"></span></a></li>
+                    <li class="nav-item" id="auth-nav-item"><a href="login.html" class="nav-link auth-nav-link"><i class="fa-solid fa-user"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <main class="products-page-main">
+
+        <!-- LEFT SIDEBAR FILTERS -->
+        <aside class="filters-sidebar" id="filters-sidebar">
+            <h2 class="filters-title"><i class="fa-solid fa-sliders"></i> Filters</h2>
+
+            <!-- Price Filter -->
+            <div class="filter-group">
+                <h3 class="filter-group-title">Price</h3>
+                <div class="price-range-display">
+                    <span id="price-min-label">₹0</span>
+                    <span id="price-max-label">₹50,000</span>
+                </div>
+                <input type="range" min="0" max="100000" value="50000" step="1000" class="price-slider" id="price-slider">
+            </div>
+
+            <button class="apply-filter-btn" id="apply-filter-btn" onclick="applyFilters()">
+                <i class="fa-solid fa-shield-halved"></i> Apply Filter
+            </button>
+
+            <!-- Rating Filter -->
+            <div class="filter-group">
+                <h3 class="filter-group-title">Rating</h3>
+                <label class="filter-checkbox-label">
+                    <input type="checkbox" class="filter-rating" value="4"> 
+                    <span class="stars-mini">⭐⭐⭐⭐</span> 4 stars &amp; up
+                </label>
+                <label class="filter-checkbox-label">
+                    <input type="checkbox" class="filter-rating" value="3">
+                    <span class="stars-mini">⭐⭐⭐</span> 3 stars &amp; up
+                </label>
+                <label class="filter-checkbox-label">
+                    <input type="checkbox" class="filter-rating" value="2">
+                    <span class="stars-mini">⭐⭐</span> 2 stars &amp; up
+                </label>
+                <label class="filter-checkbox-label">
+                    <input type="checkbox" class="filter-rating" value="1">
+                    <span class="stars-mini">⭐</span> 1 star &amp; up
+                </label>
+            </div>
+
+            <!-- Brand Filter -->
+            <div class="filter-group" id="brand-filter-group">
+                <h3 class="filter-group-title">Brand</h3>
+                <!-- Dynamic Brands will populate here -->
+            </div>
+        </aside>
+
+        <!-- MAIN PRODUCTS AREA -->
+        <div class="products-main-area">
+
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="breadcrumb">
+                <a href="index.html" class="breadcrumb-link">Home</a>
+                <span class="breadcrumb-separator"> › </span>
+                <span class="breadcrumb-current">All Products</span>
+            </nav>
+
+            <!-- Heading + Sort bar -->
+            <div class="products-top-bar">
+                <h1 class="products-heading"><strong>All Products</strong></h1>
+                <div class="sort-bar">
+                    <label for="sort-select" class="sort-label">Sort By:</label>
+                    <select id="sort-select" class="sort-select" onchange="sortProducts()">
+                        <option value="popular">Popular</option>
+                        <option value="price-low">Price Low to High</option>
+                        <option value="price-high">Price High to Low</option>
+                        <option value="latest">Latest</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="product-count-text" id="product-count-text">Showing 1–8 of 8 products</p>
+
+            <!-- Product Grid -->
+            <div class="products-page-grid" id="products-page-grid">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

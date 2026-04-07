@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="success-page-main" id="success-main">
+        <div class="success-container">
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h1 class="success-title">Order Placed Successfully!</h1>
+            <p class="success-text">Thank you for shopping with us. Your order has been received and is being processed.</p>
+            
+            <div class="order-info-box">
+                <div class="info-line">
+                    <span class="info-label">Order ID:</span>
+                    <span class="info-value" id="success-order-id">#ORD123456789</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-label">Total Amount:</span>
+                    <span class="info-value" id="success-total-amount">₹0</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value" style="color: #22c55e; font-weight:700;">✔ Order Placed</span>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:28px;">
+                <a href="#" id="success-track-btn" class="back-home-btn" style="background:#6C3BFF; display:flex;align-items:center;gap:8px;">
+                    <i class="fa-solid fa-truck-fast"></i> Track Order
+                </a>
+                <a href="my-orders.html" class="back-home-btn" style="background:#fff; color:#6C3BFF; border:2px solid #6C3BFF; display:flex;align-items:center;gap:8px;">
+                    <i class="fa-solid fa-list"></i> My Orders
+                </a>
+                <a href="index.html" class="back-home-btn" style="background:#f1f5f9; color:#334155; display:flex;align-items:center;gap:8px;">
+                    <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

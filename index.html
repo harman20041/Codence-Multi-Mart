@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png"> <!-- Temporary favicon using existing asset -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo area -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <!-- Hamburger menu for mobile -->
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#" class="nav-link nav-link-active">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link cart-nav-link">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                            <span class="cart-badge" style="display:none;"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="auth-nav-item">
+                        <a href="login.html" class="nav-link auth-nav-link">
+                            <i class="fa-solid fa-user"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        
+        <!-- Mobile Search Bar (shows only on small screens) -->
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-slider">
+            <div class="slider-container" id="slider-container">
+                <!-- Slide 1 -->
+                <div class="slide active">
+                    <a href="products.html" class="banner-link">
+                        <img src="hero.png" alt="Best Deals Online" class="banner-image">
+                    </a>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="slide">
+                    <a href="products.html" class="banner-link">
+                        <img src="hero2.png" alt="Discover New Gadgets" class="banner-image">
+                    </a>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="slide">
+                    <a href="products.html" class="banner-link">
+                        <img src="hero3.png" alt="Mega Sale" class="banner-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slider Navigation -->
+            <button class="slider-btn prev-btn" id="prev-btn">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next-btn" id="next-btn">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            
+            <!-- Indicators -->
+            <div class="slider-dots" id="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </section>
+
+        <!-- Deals of the Day Section -->
+        <section class="deals-section">
+            <div class="section-header deals-header">
+                <h2 class="section-title mb-0">🔥 Special Offers Today</h2>
+                <div id="deals-timer" class="deals-timer"></div>
+            </div>
+            <div class="deals-track" id="deals-track">
+                <!-- Deal cards injected here -->
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="home-categories">
+            <div class="section-header">
+                <h2 class="section-title mb-0">Categories</h2>
+                <a href="categories.html?category=all" class="view-all-link">View All</a>
+            </div>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Categories will be loaded dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="featured-products">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Product cards will be loaded here dynamically by JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

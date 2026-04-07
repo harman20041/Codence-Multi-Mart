@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="menu-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link cart-nav-link">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                            <span class="cart-badge" style="display:none;"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="auth-nav-item">
+                        <a href="dashboard.html" class="nav-link auth-nav-link" id="navbar-profile-link">
+                            <i class="fa-solid fa-user"></i> <span id="navbar-user-name">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        
+        <!-- Left Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-card">
+                <div class="user-profile-mini">
+                    <img src="" alt="User" class="user-avatar-large" id="user-avatar">
+                    <div>
+                        <div class="user-name" id="user-name">Loading...</div>
+                        <div class="user-email" id="user-email">...</div>
+                    </div>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="showSection('overview', this)">
+                        <i class="fa-solid fa-gauge-high"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showSection('orders', this)">
+                        <i class="fa-solid fa-box"></i> My Orders
+                    </a></li>
+                    <li><a href="#" onclick="showSection('cart', this)">
+                        <i class="fa-solid fa-cart-shopping"></i> Cart
+                    </a></li>
+                    <li><a href="#" onclick="showSection('wishlist', this)">
+                        <i class="fa-solid fa-heart"></i> Wishlist
+                    </a></li>
+                    <li><a href="#" onclick="showSection('address', this)">
+                        <i class="fa-solid fa-location-dot"></i> Address
+                    </a></li>
+                    <li><a href="#" onclick="showSection('profile', this)">
+                        <i class="fa-solid fa-user-gear"></i> Profile
+                    </a></li>
+                    <li><a href="#" onclick="showSection('settings', this)">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a></li>
+                    <li><a href="#" class="logout-btn" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+
+            <!-- Dashboard Overview Section -->
+            <div id="section-overview" class="section-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-box"></i>
+                        <div class="stat-number" id="stat-orders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-heart"></i>
+                        <div class="stat-number" id="stat-wishlist">0</div>
+                        <div class="stat-label">Wishlist Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <div class="stat-number" id="stat-cart">0</div>
+                        <div class="stat-label">Cart Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-wallet"></i>
+                        <div class="stat-number" id="stat-spent">₹0</div>
+                        <div class="stat-label">Total Spent</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="card-title">Quick Links</h3>
+                    <div class="quick-links">
+                        <a href="products.html" class="quick-link">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Shop Now</span>
+                        </a>
+                        <a href="#" class="quick-link" onclick="showSection('orders', document.querySelector('.sidebar-menu a:nth-child(2)'))">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>View Orders</span>
+                        </a>
+                        <a href="#" class="quick-link" onclick="showSection('wishlist', document.querySelector('.sidebar-menu a:nth-child(4)'))">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>My Wishlist</span>
+                        </a>
+                        <a href="#" class="quick-link" onclick="showSection('address', document.querySelector('.sidebar-menu a:nth-child(5)'))">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Manage Address</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="card-title">Recent Orders</h3>
+                    <div id="recent-orders-container">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-box-open"></i>
+                            <p>No orders yet. Start shopping!</p>
+                            <a href="products.html" class="save-btn" style="display:inline-block; margin-top:15px; text-decoration:none;">Browse Products</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Settings Section -->
+            <div id="section-profile" class="section-content">
+                <div class="content-card">
+                    <h3 class="card-title">Profile Information</h3>
+                    <div class="profile-section">
+                        <div class="profile-photo-area">
+                            <img src="" alt="Profile" class="profile-photo" id="profile-photo-large">
+                            <input type="file" id="photo-upload" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+                            <button class="upload-photo-btn" onclick="document.getElementById('photo-upload').click()">
+                                <i class="fa-solid fa-camera"></i> Change Photo
+                            </button>
+                        </div>
+                        <form class="profile-form" onsubmit="saveProfile(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profile-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="profile-phone" maxlength="10">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="profile-email" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea id="profile-bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                            <button type="submit" class="save-btn">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Section -->
+            <div id="section-cart" class="section-content">
+                <div class="content-card">
+                    <h3 class="card-title">My Cart</h3>
+                    <div id="cart-container">
+                        <div class="cart-items-list" id="cart-items-list"></div>
+                        <div class="cart-summary" id="cart-summary" style="display:none;">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal">₹0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="cart-shipping">₹0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Discount</span>
+                                <span id="cart-discount">₹0</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="cart-total">₹0</span>
+                            </div>
+                            <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="section-orders" class="section-content">
+                <div class="content-card">
+                    <h3 class="card-title">My Orders</h3>
+                    <div class="orders-list" id="orders-list"></div>
+                </div>
+            </div>
+
+            <!-- Wishlist Section -->
+            <div id="section-wishlist" class="section-content">
+                <div class="content-card">
+                    <h3 class="card-title">My Wishlist</h3>
+                    <div class="wishlist-grid" id="wishlist-grid"></div>
+                </div>
+            </div>
+
+            <!-- Address Section -->
+            <div id="section-address" class="section-content">
+                <div class="content-card">
+                    <h3 class="card-title">Manage Addresses</h3>
+                    <div class="address-grid" id="address-grid">
+                        <div class="add-address-btn" onclick="openAddressModal()">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add New Address</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="section-settings" class="section-content">
+                <div class="content-card">
+                    <h3 class="card-title">Account Settings</h3>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Change Password</h4>
+                                <p>Update your password for better security</p>
+                            </div>
+                            <button class="change-password-btn" onclick="openPasswordModal()">Change</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Logout</h4>
+                                <p>Sign out of your account</p>
+                            </div>
+                            <button class="logout-action-btn" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="modal-overlay" id="address-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Address</h3>
+                <button class="close-modal" onclick="closeAddressModal()">&times;</button>
+            </div>
+            <form onsubmit="saveAddress(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Address Type</label>
+                        <select id="address-type" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:1rem;">
+                            <option value="Home">Home</option>
+                            <option value="Work">Work</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="address-phone" required maxlength="10">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <textarea id="address-text" rows="3" required placeholder="House number, Street, Area, Landmark..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="address-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" id="address-pincode" required maxlength="6">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="address-default"> Set as default address
+                    </label>
+                </div>
+                <button type="submit" class="save-btn" style="width:100%;">Save Address</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal-overlay" id="password-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Change Password</h3>
+                <button class="close-modal" onclick="closePasswordModal()">&times;</button>
+            </div>
+            <form onsubmit="changePassword(event)">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <button type="submit" class="save-btn" style="width:100%;">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

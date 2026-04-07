@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        /* Centering Fix with Navbar Offset */
+        body {
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding-top: 100px; /* Space for fixed navbar */
+            padding-bottom: 40px;
+        }
+
+        /* Navbar button customization for Auth Page */
+        .navbar .auth-nav-link {
+            background-color: #6C3BFF;
+            color: #fff !important;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .navbar .auth-nav-link:hover {
+            background-color: #5528d1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 59, 255, 0.3);
+        }
+
+        /* Container Width Fix */
+        .container {
+            width: 1100px;
+            height: 650px;
+            display: flex;
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* --- LEFT SIDE --- */
+        .left {
+            width: 50%;
+            position: relative;
+            background: #000;
+        }
+        .left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: transform 0.5s ease;
+        }
+        .left:hover img { transform: scale(1.05); }
+
+        .auth-left-overlay {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            z-index: 10;
+        }
+        .auth-logo { font-size: 2rem; color: #fff; }
+
+        /* --- RIGHT SIDE --- */
+        .right {
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            background: #fff;
+        }
+
+        .form-section {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .auth-title { font-size: 2.2rem; font-weight: 700; color: #111; margin-bottom: 8px; }
+        .auth-subtitle { font-size: 0.95rem; color: #666; margin-bottom: 30px; }
+        .auth-subtitle-link { color: #6C3BFF; font-weight: 700; text-decoration: none; border-bottom: 2px solid #6C3BFF; cursor: pointer; }
+
+        .auth-form { display: flex; flex-direction: column; gap: 18px; }
+
+        .input-row { display: flex; gap: 15px; }
+
+        .field-label { display: block; font-size: 0.85rem; font-weight: 600; color: #333; margin-bottom: 8px; }
+
+        .input-wrap { position: relative; width: 100%; }
+        .auth-input {
+            width: 100%;
+            padding: 14px 22px;
+            border: 1.5px solid #eee;
+            border-radius: 40px;
+            outline: none;
+            font-size: 0.95rem;
+            background: #fdfdfd;
+            transition: all 0.3s;
+        }
+        .auth-input:focus {
+            border-color: #6C3BFF;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(108, 59, 255, 0.1);
+        }
+
+        .eye-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-top: 14px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .forgot-link { font-size: 0.85rem; color: #6C3BFF; font-weight: 600; text-decoration: none; align-self: flex-end; margin-top: -5px; }
+
+        .terms-row { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #555; }
+        .terms-row input { width: 18px; height: 18px; accent-color: #6C3BFF; cursor: pointer; }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 40px;
+            background: #000;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .auth-btn:hover { transform: scale(1.02); background: #222; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+        /* Loader */
+        .loader { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 0.8s linear infinite; display: none; margin-right: 8px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 1120px) {
+            .container { width: 95%; height: auto; flex-direction: column; }
+            .left { width: 100%; height: 250px; }
+            .right { width: 100%; padding: 40px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo area -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+
+            <!-- Hamburger menu for mobile -->
+            <div class="menu-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item"><a href="cart.html" class="nav-link">Cart</a></li>
+                    <li class="nav-item">
+                        <a href="login.html" class="nav-link auth-nav-link">
+                            <i class="fa-solid fa-user"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- LEFT SIDE -->
+        <div class="left">
+            <img src="auth-visual.png" alt="visual">
+            <div class="auth-left-overlay">
+                <i class="fa-solid fa-cart-shopping auth-logo"></i>
+                <h2 style="font-weight: 800; letter-spacing: 1px;">CODENCE MART</h2>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right">
+            <!-- CREATE ACCOUNT SECTION -->
+            <section class="form-section" id="signup-section">
+                <h1 class="auth-title">Create an Account</h1>
+                <p class="auth-subtitle">Already have an account? <span class="auth-subtitle-link" onclick="toggleForm('login')">Log in</span></p>
+
+                <form class="auth-form" id="signup-form">
+                    <div class="input-row">
+                        <div class="input-wrap">
+                            <label class="field-label">First Name</label>
+                            <input type="text" id="firstName" class="auth-input" placeholder="First Name" required>
+                        </div>
+                        <div class="input-wrap">
+                            <label class="field-label">Last Name</label>
+                            <input type="text" id="lastName" class="auth-input" placeholder="Last Name" required>
+                        </div>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label class="field-label">Email Address</label>
+                        <input type="email" id="signup-email" class="auth-input" placeholder="john52martinez@gmail.com" required>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label class="field-label">Phone Number</label>
+                        <input type="tel" id="signup-phone" class="auth-input" placeholder="10-digit number" required maxlength="10">
+                    </div>
+
+                    <div class="input-wrap">
+                        <label class="field-label">Password</label>
+                        <input type="password" id="signup-password" class="auth-input" placeholder="Enter password" required>
+                        <button type="button" class="eye-btn" onclick="togglePass('signup-password', this)"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+
+                    <div class="terms-row">
+                        <input type="checkbox" required checked>
+                        <span>I agree to the <a href="#" style="color: #6C3BFF; font-weight: 700;">Terms & Condition</a></span>
+                    </div>
+
+                    <button type="submit" class="auth-btn" id="signup-btn">
+                        <span class="loader" id="signup-loader"></span>
+                        <span id="signup-btn-text">Create Account</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- LOGIN SECTION -->
+            <section class="form-section" id="login-section" style="display: none;">
+                <h1 class="auth-title">Log in</h1>
+                <p class="auth-subtitle">Don't have an account? <span class="auth-subtitle-link" onclick="toggleForm('signup')">Create an Account</span></p>
+
+                <form class="auth-form" id="login-form">
+                    <div class="input-wrap">
+                        <label class="field-label">Email Address</label>
+                        <input type="email" id="login-email" class="auth-input" placeholder="john52martinez@gmail.com" required>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label class="field-label">Password</label>
+                        <input type="password" id="login-password" class="auth-input" placeholder="Password" required>
+                        <button type="button" class="eye-btn" onclick="togglePass('login-password', this)"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+
+                    <div class="terms-row">
+                        <input type="checkbox" id="login-remember" checked>
+                        <span>Remember me</span>
+                    </div>
+
+                    <button type="submit" class="auth-btn" id="login-btn">
+                        <span class="loader" id="login-loader"></span>
+                        <span id="login-btn-text">Log in</span>
+                    </button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Navbar Toggle Logic
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Form Switching Logic
+        function toggleForm(type) {
+            const signupSec = document.getElementById('signup-section');
+            const loginSec = document.getElementById('login-section');
+
+            if (type === 'login') {
+                signupSec.style.display = 'none';
+                loginSec.style.display = 'block';
+            } else {
+                signupSec.style.display = 'block';
+                loginSec.style.display = 'none';
+            }
+        }
+
+        // Password Show/Hide Logic
+        function togglePass(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

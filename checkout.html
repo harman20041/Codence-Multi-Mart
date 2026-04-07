@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link cart-nav-link">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                            <span class="cart-badge" style="display:none;"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="auth-nav-item">
+                        <a href="login.html" class="nav-link auth-nav-link">
+                            <i class="fa-solid fa-user"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-page-main" id="checkout-main">
+        <h1 class="checkout-page-title">Checkout</h1>
+
+        <div class="checkout-layout">
+            <!-- LEFT: Delivery Address -->
+            <div class="checkout-left-col">
+                <div class="checkout-card">
+                    <h2 class="checkout-card-title"><i class="fa-solid fa-location-dot"></i> Delivery Address</h2>
+                    
+                    <!-- Guest Checkout Hint -->
+                    <div id="checkout-auth-hint" style="background: #f8f9ff; border: 1px solid #e0e7ff; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; display: none;">
+                        <i class="fa-solid fa-circle-info" style="color: #6C3BFF; margin-right: 8px;"></i>
+                        Already have an account? <a href="login.html" style="color: #6C3BFF; font-weight: 600; text-decoration: none;">Login for faster checkout</a>
+                    </div>
+                    <script>
+                        if (!localStorage.getItem('codenceSession')) {
+                            document.getElementById('checkout-auth-hint').style.display = 'block';
+                        }
+                    </script>
+
+                    <form id="address-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="checkout-name" class="form-input" placeholder="Enter your full name">
+                            <span class="form-error" id="name-error">Please enter your name</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="checkout-phone" class="form-input" placeholder="10-digit mobile number">
+                            <span class="form-error" id="phone-error">Please enter a valid 10-digit phone number</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address (Area and Street)</label>
+                            <input type="text" id="checkout-address" class="form-input" placeholder="Flat, House no., Building, Apartment">
+                            <span class="form-error" id="address-error">Please enter your address</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" id="checkout-city" class="form-input" placeholder="City/District/Town">
+                            <span class="form-error" id="city-error">Please enter your city</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" id="checkout-pincode" class="form-input" placeholder="6-digit pincode">
+                            <span class="form-error" id="pincode-error">Please enter a valid 6-digit pincode</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-group">
+                                <input type="checkbox" id="save-address" checked> Save this address for future
+                            </label>
+                        </div>
+                        <button type="button" class="continue-btn" onclick="validateAddress()">Continue</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- MIDDLE: Payment Method -->
+            <div class="checkout-middle-col">
+                <div class="checkout-card">
+                    <h2 class="checkout-card-title"><i class="fa-solid fa-credit-card"></i> Payment Method</h2>
+                    <div class="payment-options">
+                        <!-- UPI -->
+                        <div class="payment-method-card active" onclick="selectPayment(this, 'UPI')">
+                            <div class="payment-radio-header">
+                                <input type="radio" name="payment" value="UPI" checked>
+                                <span class="payment-method-name">UPI / QR Code</span>
+                                <div class="payment-icons">
+                                    <img src="https://img.icons8.com/color/48/google-pay.png" alt="GPay">
+                                    <img src="https://img.icons8.com/color/48/phone-pe.png" alt="PhonePe">
+                                    <img src="https://img.icons8.com/color/48/paytm.png" alt="Paytm">
+                                </div>
+                            </div>
+                            <div class="payment-details">
+                                <div class="qr-container">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CodenceMartPayment" alt="QR Code" class="qr-code-img">
+                                    <p class="qr-text">Scan & Pay with any UPI App</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="payment-method-card" onclick="selectPayment(this, 'Card')">
+                            <div class="payment-radio-header">
+                                <input type="radio" name="payment" value="Card">
+                                <span class="payment-method-name">Credit / Debit Card</span>
+                                <div class="payment-icons">
+                                    <img src="https://img.icons8.com/color/48/visa.png" alt="Visa">
+                                    <img src="https://img.icons8.com/color/48/mastercard.png" alt="Mastercard">
+                                </div>
+                            </div>
+                            <div class="payment-details">
+                                <p style="font-size: 0.85rem; color: #666; margin-top: 10px;">Safe and secure payment via 128-bit encryption.</p>
+                            </div>
+                        </div>
+
+                        <!-- COD -->
+                        <div class="payment-method-card" onclick="selectPayment(this, 'COD')">
+                            <div class="payment-radio-header">
+                                <input type="radio" name="payment" value="COD">
+                                <span class="payment-method-name">Cash on Delivery</span>
+                            </div>
+                            <div class="payment-details">
+                                <p style="font-size: 0.85rem; color: #666; margin-top: 10px;">Pay when you receive your order.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Order Summary -->
+            <div class="checkout-right-col">
+                <div class="checkout-card checkout-summary-card">
+                    <h2 class="checkout-card-title"><i class="fa-solid fa-receipt"></i> Order Summary</h2>
+                    
+                    <div id="checkout-items-list" class="summary-items-list">
+                        <!-- Items populated by JS -->
+                    </div>
+
+                    <div class="summary-pricing">
+                        <div class="price-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">₹0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Shipping</span>
+                            <span id="checkout-shipping">₹0</span>
+                        </div>
+                        <div class="price-row" id="discount-row" style="display:none;">
+                            <span>Discount</span>
+                            <span id="checkout-discount" class="discount-text">−₹0</span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Total Amount</span>
+                            <span id="checkout-total">₹0</span>
+                        </div>
+                    </div>
+
+                    <button class="place-order-btn" id="place-order-btn" onclick="placeOrder()">Place Order</button>
+                    <p style="font-size: 0.75rem; color: #888; text-align: center; margin-top: 15px;">By placing order, you agree to our Terms and Conditions.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

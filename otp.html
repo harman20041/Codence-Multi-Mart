@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .otp-container {
+            width: 450px;
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .otp-icon { font-size: 3rem; color: #6C3BFF; margin-bottom: 20px; }
+        .otp-title { font-size: 1.8rem; font-weight: 700; color: #111; margin-bottom: 10px; }
+        .otp-subtitle { font-size: 0.9rem; color: #666; margin-bottom: 30px; }
+
+        .input-wrap { position: relative; width: 100%; margin-bottom: 20px; }
+        
+        .auth-input {
+            width: 100%;
+            padding: 14px 22px;
+            border: 1.5px solid #eee;
+            border-radius: 40px;
+            outline: none;
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 8px;
+            background: #fdfdfd;
+            transition: all 0.3s;
+        }
+        .auth-input:focus {
+            border-color: #6C3BFF;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(108, 59, 255, 0.1);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 40px;
+            background: #000;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .auth-btn:hover { transform: scale(1.02); background: #222; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+        .resend-text { margin-top: 25px; font-size: 0.85rem; color: #888; }
+        .resend-link { color: #6C3BFF; font-weight: 600; text-decoration: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="otp-container">
+        <i class="fa-solid fa-shield-halved otp-icon"></i>
+        <h1 class="otp-title">Verify Your Account</h1>
+        <p class="otp-subtitle">Enter the 6-digit OTP sent to your email/phone</p>
+        
+        <form id="otp-form">
+            <div class="input-wrap">
+                <input type="text" id="otp-input" class="auth-input" placeholder="123456" maxlength="6" inputmode="numeric" pattern="\d*" required>
+            </div>
+
+            <button type="submit" class="auth-btn">Verify OTP</button>
+        </form>
+
+        <p class="resend-text">
+            Didn't receive code? <span class="resend-link" onclick="resendOTP()">Resend</span>
+        </p>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5001/api/auth';
+
+        // Get email from localStorage (set during signup)
+        const email = localStorage.getItem('signupEmail');
+        if (!email) {
+            window.location.href = 'login.html';
+        }
+
+        // Allow only numbers in input
+        document.getElementById('otp-input').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Handle form submission
+        document.getElementById('otp-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const enteredOTP = document.getElementById('otp-input').value;
+            const btn = document.querySelector('.auth-btn');
+            
+            if (enteredOTP.length !== 6) {
+                alert('Please enter a 6-digit OTP');
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.textContent = 'Verifying...';
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/verify-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier: email, otp: enteredOTP })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert('Account verified successfully!');
+                    // Store user session if token received
+                    if (data.token) {
+                        localStorage.setItem('codenceSession', JSON.stringify({
+                            name: data.user?.name || 'User',
+                            email: data.user?.email || email,
+                            token: data.token,
+                            avatar: data.user?.avatar || ''
+                        }));
+                    }
+                    // Clear signup data
+                    localStorage.removeItem('signupEmail');
+                    localStorage.removeItem('tempSignupData');
+                    // Redirect to dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(data.message || 'Invalid OTP. Please try again.');
+                    btn.disabled = false;
+                    btn.textContent = 'Verify OTP';
+                }
+            } catch (err) {
+                console.error('OTP verification error:', err);
+                alert('Server error. Please try again.');
+                btn.disabled = false;
+                btn.textContent = 'Verify OTP';
+            }
+        });
+
+        // Resend OTP function
+        async function resendOTP() {
+            const tempData = localStorage.getItem('tempSignupData');
+            if (!tempData) {
+                alert('Session expired. Please signup again.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: tempData
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert('New OTP sent to your email!');
+                } else {
+                    alert(data.message || 'Failed to resend OTP');
+                }
+            } catch (err) {
+                console.error('Resend OTP error:', err);
+                alert('Server error. Please try again.');
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

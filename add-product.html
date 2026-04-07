@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Premium Add Product Page Styles */
+        .add-product-page {
+            background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+            min-height: calc(100vh - 70px);
+            padding: 50px 20px 80px;
+        }
+
+        .add-product-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .add-product-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .add-product-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .add-product-header h1 i {
+            color: #6C3BFF;
+            font-size: 2rem;
+        }
+
+        .add-product-header p {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .product-form-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(108, 59, 255, 0.08);
+            padding: 45px;
+            border: 1px solid rgba(108, 59, 255, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #374151;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: #fafafa;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: #6C3BFF;
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(108, 59, 255, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236C3BFF' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 45px;
+        }
+
+        /* Image Upload Area */
+        .image-upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-upload-area:hover {
+            border-color: #6C3BFF;
+            background: #f5f3ff;
+        }
+
+        .image-upload-area.has-image {
+            border-color: #6C3BFF;
+            background: #f8f5ff;
+            padding: 20px;
+        }
+
+        .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: #6b7280;
+        }
+        
+        .upload-placeholder i {
+            font-size: 2.5rem;
+            color: #9ca3af;
+        }
+        
+        .upload-placeholder p {
+            font-size: 0.95rem;
+        }
+        
+        .upload-placeholder span {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .image-preview-container {
+            display: none;
+            position: relative;
+        }
+
+        .image-preview-container.active {
+            display: block;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .remove-image-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .remove-image-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, #6C3BFF 0%, #5D2EE0 50%, #4C1FD6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(108, 59, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 59, 255, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            align-items: center;
+            gap: 12px;
+            color: #166534;
+            font-weight: 500;
+        }
+
+        .success-message.active {
+            display: flex;
+        }
+
+        .success-message i {
+            font-size: 1.2rem;
+            color: #22c55e;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .add-product-page {
+                padding: 30px 15px 60px;
+            }
+
+            .product-form-card {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .add-product-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .add-product-header h1 i {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Fade-in animation for form card */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-form-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo area -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <!-- Hamburger menu for mobile -->
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link cart-nav-link">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                            <span class="cart-badge" style="display:none;"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="auth-nav-item">
+                        <a href="login.html" class="nav-link auth-nav-link">
+                            <i class="fa-solid fa-user"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        
+        <!-- Mobile Search Bar (shows only on small screens) -->
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Add Product Section -->
+    <main class="add-product-page">
+        <div class="add-product-container">
+            <div class="add-product-header">
+                <h1><i class="fa-solid fa-cloud-arrow-up"></i> Add Product</h1>
+                <p>List your product for millions of customers</p>
+            </div>
+
+            <div class="product-form-card">
+                <!-- Success Message -->
+                <div class="success-message" id="success-message">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Product submitted for approval</span>
+                </div>
+
+                <form id="add-product-form">
+                    <!-- Product Name -->
+                    <div class="form-group">
+                        <label class="form-label" for="product-name">Product Name *</label>
+                        <input type="text" id="product-name" class="form-input" placeholder="Enter product name" required>
+                    </div>
+
+                    <!-- Price and Stock -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="product-price">Price (₹) *</label>
+                            <input type="number" id="product-price" class="form-input" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="product-stock">Stock Quantity *</label>
+                            <input type="number" id="product-stock" class="form-input" placeholder="0" min="0" required>
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="form-label" for="product-category">Category *</label>
+                        <select id="product-category" class="form-select" required>
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="grocery">Grocery</option>
+                            <option value="home">Home</option>
+                        </select>
+                    </div>
+
+                    <!-- Image Upload with Preview -->
+                    <div class="form-group">
+                        <label class="form-label">Product Image</label>
+                        <div class="image-upload-area" id="image-upload-area">
+                            <input type="file" id="product-image" accept="image/*">
+                            <div class="upload-placeholder" id="upload-placeholder">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p>Click to upload or drag image here</p>
+                                <span>Supports: JPG, PNG, WEBP</span>
+                            </div>
+                            <div class="image-preview-container" id="image-preview-container">
+                                <img class="image-preview" id="image-preview" alt="Product preview">
+                                <button type="button" class="remove-image-btn" id="remove-image-btn">
+                                    <i class="fa-solid fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label" for="product-description">Description *</label>
+                        <textarea id="product-description" class="form-textarea" placeholder="Describe your product features, specifications, and benefits..." required></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Image Upload and Preview
+        const imageUploadArea = document.getElementById('image-upload-area');
+        const productImageInput = document.getElementById('product-image');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const imagePreviewContainer = document.getElementById('image-preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const removeImageBtn = document.getElementById('remove-image-btn');
+
+        let uploadedImageBase64 = null;
+
+        productImageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImageBase64 = event.target.result;
+                    imagePreview.src = uploadedImageBase64;
+                    uploadPlaceholder.style.display = 'none';
+                    imagePreviewContainer.classList.add('active');
+                    imageUploadArea.classList.add('has-image');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Remove image
+        removeImageBtn.addEventListener('click', function() {
+            uploadedImageBase64 = null;
+            productImageInput.value = '';
+            imagePreview.src = '';
+            imagePreviewContainer.classList.remove('active');
+            uploadPlaceholder.style.display = 'flex';
+            imageUploadArea.classList.remove('has-image');
+        });
+
+        // Form submission
+        document.getElementById('add-product-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const productData = {
+                name: document.getElementById('product-name').value.trim(),
+                price: parseFloat(document.getElementById('product-price').value),
+                stock: parseInt(document.getElementById('product-stock').value),
+                category: document.getElementById('product-category').value,
+                description: document.getElementById('product-description').value.trim(),
+                image: uploadedImageBase64
+            };
+
+            try {
+                const API_BASE_URL = 'http://localhost:5001/api';
+                const response = await fetch(`${API_BASE_URL}/add-product`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(productData)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || `Server error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('SUCCESS:', data);
+                
+                alert('Product added successfully!');
+                document.getElementById('add-product-form').reset();
+                uploadedImageBase64 = null;
+                document.getElementById('image-preview').innerHTML = '<span class="placeholder-text">Image will appear here</span>';
+                document.getElementById('preview-image').style.display = 'none';
+                
+            } catch (error) {
+                console.error('ERROR:', error);
+                alert('Error adding product: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

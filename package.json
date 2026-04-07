@@ -1,0 +1,15 @@
+{
+  "name": "home-page-design",
+  "version": "1.0.0",
+  "description": "Ecommerce Navbar",
+  "main": "script.js",
+  "scripts": {
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

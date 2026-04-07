@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Codence Mart</title>
+    <link rel="icon" type="image/png" href="hero.png">
+    <meta name="description" content="Track your Codence Mart order in real-time.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper">
+                    <div class="logo-grid">
+                        <div class="logo-block orange"></div>
+                        <div class="logo-block teal"></div>
+                        <div class="logo-block yellow"></div>
+                        <div class="logo-block dark"></div>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping logo-cart-icon"></i>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text-main">Codence</span>
+                    <span class="logo-text-sub">MART</span>
+                </div>
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="categories.html?category=all" class="nav-link">Categories</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link cart-nav-link">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                            <span class="cart-badge" style="display:none;"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="auth-nav-item">
+                        <a href="login.html" class="nav-link auth-nav-link">
+                            <i class="fa-solid fa-user"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="mobile-search-container">
+            <input type="text" placeholder="Search" class="search-input mobile-search-input">
+            <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <main class="tracking-page-main" id="tracking-main">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb tracking-breadcrumb">
+            <a href="index.html" class="breadcrumb-link">Home</a>
+            <span class="breadcrumb-separator"> › </span>
+            <a href="my-orders.html" class="breadcrumb-link">My Orders</a>
+            <span class="breadcrumb-separator"> › </span>
+            <span class="breadcrumb-current">Track Order</span>
+        </nav>
+
+        <!-- Page Header -->
+        <div class="tracking-page-header">
+            <div class="tracking-header-left">
+                <h1 class="tracking-page-title"><i class="fa-solid fa-truck-fast"></i> Order Tracking</h1>
+                <p class="tracking-order-id">Order ID: <strong id="track-order-id">—</strong></p>
+                <p class="tracking-order-date">Placed on: <span id="track-order-date">—</span></p>
+            </div>
+            <div class="tracking-header-right">
+                <span class="tracking-payment-badge" id="track-payment-badge">
+                    <i class="fa-solid fa-credit-card"></i> <span id="track-payment-method">—</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="tracking-layout">
+
+            <!-- LEFT: Status Timeline + Items -->
+            <div class="tracking-left">
+
+                <!-- STATUS TIMELINE -->
+                <div class="tracking-card">
+                    <h2 class="tracking-card-title"><i class="fa-solid fa-route"></i> Order Status</h2>
+                    <div class="tracking-timeline" id="tracking-timeline">
+                        <!-- Steps rendered by JS -->
+                    </div>
+                    <p class="tracking-eta" id="tracking-eta"></p>
+                </div>
+
+                <!-- ORDER ITEMS -->
+                <div class="tracking-card">
+                    <h2 class="tracking-card-title"><i class="fa-solid fa-box-open"></i> Order Items</h2>
+                    <div id="track-items-list" class="track-items-list">
+                        <!-- Items rendered by JS -->
+                    </div>
+                    <div class="track-price-breakdown" id="track-price-breakdown">
+                        <!-- Price rows rendered by JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: Delivery Address -->
+            <div class="tracking-right">
+
+                <div class="tracking-card">
+                    <h2 class="tracking-card-title"><i class="fa-solid fa-location-dot"></i> Delivery Address</h2>
+                    <div class="track-address-box" id="track-address-box">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="tracking-card">
+                    <h2 class="tracking-card-title"><i class="fa-solid fa-circle-info"></i> Need Help?</h2>
+                    <div class="track-help-links">
+                        <a href="#" class="track-help-btn" onclick="alert('Support feature coming soon!'); return false;">
+                            <i class="fa-solid fa-headset"></i> Contact Support
+                        </a>
+                        <a href="#" class="track-help-btn" onclick="alert('Return/Refund feature coming soon!'); return false;">
+                            <i class="fa-solid fa-rotate-left"></i> Return / Refund
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tracking-action-btns">
+                    <a href="my-orders.html" class="tracking-btn-outline">
+                        <i class="fa-solid fa-list"></i> All Orders
+                    </a>
+                    <a href="index.html" class="tracking-btn-primary">
+                        <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
